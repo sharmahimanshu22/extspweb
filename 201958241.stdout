@@ -1,0 +1,59 @@
+Sender: LSF System <lsfadmin@lg03a08>
+Subject: Job 201958241: <mySerialJob> in cluster <chimera> Done
+
+Job <mySerialJob> was submitted from host <li04e02> by user <sharmh15> in cluster <chimera> at Mon Sep 22 14:26:13 2025
+Job was executed on host(s) <4*lg03a08>, in queue <gpu>, as user <sharmh15> in cluster <chimera> at Mon Sep 22 14:26:16 2025
+</hpc/users/sharmh15> was used as the home directory.
+</hpc/users/sharmh15/www/extspwebserver> was used as the working directory.
+Started at Mon Sep 22 14:26:16 2025
+Terminated at Mon Sep 22 14:27:15 2025
+Results reported at Mon Sep 22 14:27:15 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J mySerialJob                           # Job name
+#BSUB -P acc_pejaverlab   # allocation account
+#BSUB -q gpu                                  # queue
+#BSUB -n 4                                            # number of compute cores = 1
+#BSUB -R rusage[mem=8000]              # 8GB of memory
+#BSUB -gpu num=1 -R v100
+#BSUB -W 02:10                                   # walltime in HH:MM
+#BSUB -o %J.stdout                              # output log (%J : JobID)
+#BSUB -eo %J.stderr                             # error log
+#BSUB -L /bin/bash                               # Initialize the execution environment
+
+ml R
+source ~/.ncbirc
+
+cd /hpc/users/sharmh15/labhome/projects/mutpred2.0
+python exTspFromFasta.py --input_fasta_file /hpc/users/sharmh15/www/extspwebserver/uploadedinputs/inputs.faa --outdir /hpc/users/sharmh15/www/extspwebserver/processedresults
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   61.00 sec.
+    Max Memory :                                 2271 MB
+    Average Memory :                             1192.52 MB
+    Total Requested Memory :                     32000.00 MB
+    Delta Memory :                               29729.00 MB
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                39
+    Run time :                                   59 sec.
+    Turnaround time :                            62 sec.
+
+The output (if any) follows:
+
+Temporary file '/tmp/tmph1mrzk_v.tsv' removed.
+
+
+PS:
+
+Read file <201958241.stderr> for stderr output of this job.
+
